@@ -1,9 +1,5 @@
 package com.springai;
 
-
-import org.springframework.ai.chat.client.ChatClientRequest;
-import org.springframework.ai.chat.client.ChatClientResponse;
-import org.springframework.ai.chat.client.advisor.api.CallAdvisorChain;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,9 +12,11 @@ public class PromptController {
         this.aiService = aiService;
     }
 
-    @GetMapping("/chat")
-    public String chat(@RequestBody String prompt){
-        return aiService.chat(prompt);
-    }
+    @PostMapping("/{conversationId}")
+    public String chat(
+            @PathVariable String conversationId,
+            @RequestBody String prompt) {
 
+        return aiService.chat(prompt, conversationId);
+    }
 }
