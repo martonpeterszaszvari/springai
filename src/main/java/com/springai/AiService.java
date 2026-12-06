@@ -1,8 +1,11 @@
 package com.springai;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.StructuredOutputValidationAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.stereotype.Service;
+import org.springframework.ai.chat.client.advisor
+        .StructuredOutputValidationAdvisor;
 
 @Service
 public class AiService {
@@ -13,7 +16,7 @@ public class AiService {
         this.chatClient = chatClient;
     }
 
-    public String chat(String message, String conversationId) {
+    public SpringAnswer chat(String message, String conversationId) {
 
         return chatClient.prompt()
                 .system("""
@@ -28,6 +31,7 @@ public class AiService {
                         conversationId
                 ))
                 .call()
-                .content();
+                .entity(SpringAnswer.class,
+                        ChatClient.EntityParamSpec::validateSchema);
     }
 }

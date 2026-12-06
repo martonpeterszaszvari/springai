@@ -13,7 +13,7 @@ public class PromptController {
     }
 
     @PostMapping("/{conversationId}")
-    public String chat(
+    public SpringAnswer chat(
             @PathVariable String conversationId,
             @RequestBody String prompt) {
 
